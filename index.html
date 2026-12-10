@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0910">
+  <title>HOLD US | Happy 20th Birthday, Pattu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Full-Page Dreamy Blurred Background Photos -->
+  <div class="bg-photo-layer" id="bgPhotoLayer" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- Starlight & Lantern Canvas -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Continuous HOLD US Heart Flow -->
+  <div class="heart-flow-layer" id="heartFlowLayer" aria-hidden="true"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand-mini">HOLD <span>US</span></div>
+    <div class="topbar-right">
+      <button class="pill-btn" id="backBtn" type="button" style="display:none;">← Back</button>
+      <button class="pill-btn" id="bgmBtn" type="button" aria-pressed="false">♪ Mazhai Kuruvi</button>
+      <span class="step-badge" id="stepBadge">1 / 8</span>
+    </div>
+  </header>
+
+  <!-- STEP 1: BIRTHDAY WISH (3 CANDLES + TEDDY) -->
+  <section class="step on" id="s0">
+    <div class="glass-card">
+      <p class="eyebrow">HAPPY 20TH BIRTHDAY</p>
+      <h1>Happy Birthday,<br><span class="pink">Pattu!</span> 🎂</h1>
+      <div class="big-emoji" aria-hidden="true">🧸</div>
+
+      <div class="mini-cake-stage" role="group" aria-label="Birthday cake with three candles">
+        <div class="mini-cake-glow" id="cakeGlow" aria-hidden="true"></div>
+        <div class="candles-row">
+          <button class="candle-btn lit" type="button" aria-label="Blow out candle 1">
+            <span class="flame"></span><span class="smoke-puff"></span>
+          </button>
+          <button class="candle-btn lit" type="button" aria-label="Blow out candle 2">
+            <span class="flame"></span><span class="smoke-puff"></span>
+          </button>
+          <button class="candle-btn lit" type="button" aria-label="Blow out candle 3">
+            <span class="flame"></span><span class="smoke-puff"></span>
+          </button>
+        </div>
+        <div class="mini-cake-top"></div>
+        <div class="mini-cake-body"></div>
+        <div class="mini-cake-plate"></div>
+      </div>
+
+      <p class="body-copy" id="wishText">Tap all 3 candles and make a quiet wish… 🤫</p>
+      <button class="primary-btn" id="n0" type="button" style="display:none;">Open your gift 🎁</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: ACCEPT THE GIFT -->
+  <section class="step" id="s1">
+    <div class="glass-card">
+      <p class="eyebrow">A LITTLE SURPRISE</p>
+      <h2>Please accept <span class="pink">this gift</span></h2>
+      <div class="big-emoji" aria-hidden="true">🥺🧸</div>
+      <p class="body-copy">I wrapped a little piece of my heart inside. Will you open it?</p>
+      <p class="tease-msg" id="tease1" aria-live="polite"></p>
+      <div class="btn-row">
+        <button class="primary-btn" id="yes1" type="button">YES ❤️</button>
+        <button class="no-btn" id="no1" type="button">NO 🙈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 3: CHOOSE A TEDDY -->
+  <section class="step" id="s2">
+    <div class="glass-card">
+      <p class="eyebrow">THREE LITTLE SECRETS</p>
+      <h2>Choose a <span class="pink">teddy</span></h2>
+      <p class="body-copy">Each little teddy is holding a special note for you 🎁</p>
+      <div class="teddies-row" id="teddies"></div>
+      <div class="note-box" id="noteBox" aria-live="polite"></div>
+      <button class="primary-btn" id="n2" type="button" style="display:none;">Next 💕</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: FULL-PAGE SPLIT PHOTO GALLERY (INSTANT TOUCH BLUR -> CLEAR + MOVABLE BOX) -->
+  <section class="step" id="s3">
+    <div class="split-gallery" id="splitGallery"></div>
+
+    <div class="split-overlay" id="splitOverlay">
+      <div class="overlay-bar" id="overlayDragHandle">
+        <span class="drag-pill">⋮⋮ Drag box</span>
+        <button class="overlay-mini-btn" id="toggleOverlayBtn" type="button">Hide ▾</button>
+      </div>
+      <div class="overlay-collapsible">
+        <p class="script">Beautiful</p>
+        <p class="photo-fun-line" id="photoFunLine">Touch any photo to clear the blur &amp; see her vibe ✨</p>
+        <p class="body-copy" style="font-size:0.86rem;">The most beautiful girl in the whole world is you, my Pattu 💖</p>
+      </div>
+      <button class="primary-btn" id="n3" type="button" style="padding:10px 24px;font-size:0.9rem;margin-top:2px;">Next 💕</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: WILL YOU BE MINE -->
+  <section class="step" id="s4">
+    <div class="glass-card">
+      <p class="eyebrow">ONE QUESTION FROM MY HEART</p>
+      <h2>Will you be <span class="pink">mine?</span></h2>
+      <div class="big-emoji" aria-hidden="true">💗</div>
+      <p class="body-copy">Today, tomorrow, and every birthday after this one.</p>
+      <p class="tease-msg" id="tease4" aria-live="polite"></p>
+      <div class="btn-row">
+        <button class="primary-btn" id="yes4" type="button">YES ❤️</button>
+        <button class="no-btn" id="no4" type="button">NO 🙈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 6: VIRTUAL HUG -->
+  <section class="step" id="s5">
+    <div class="glass-card">
+      <p class="eyebrow">HOLDING YOU CLOSE</p>
+      <p class="script">Virtual hug for you!</p>
+      <div class="couple-frame">
+        <img id="coupleImg" src="assets/images/couple.jpg" alt="Us together">
+      </div>
+      <h2>I <span class="pink">MISS YOU</span></h2>
+      <p class="body-copy">
+        No number of kilometres can ever keep our hearts apart. Very soon, I’ll be right there to give you a real hug.
+      </p>
+      <button class="primary-btn" id="n5" type="button">Next 💌</button>
+    </div>
+  </section>
+
+  <!-- STEP 7: I LOVE YOU -->
+  <section class="step" id="s6">
+    <div class="glass-card">
+      <p class="eyebrow">ALWAYS &amp; FOREVER</p>
+      <div class="love-display">
+        <div>
+          <span>I</span>
+          <span style="animation-delay:0.15s;">LOVE</span>
+        </div>
+        <div>
+          <span style="animation-delay:0.3s;">YOU</span>
+        </div>
+      </div>
+      <p class="body-copy" id="finalText"></p>
+      <p class="signature">– Always yours 💕</p>
+      <button class="primary-btn" id="n6" type="button" style="margin-top:4px;">One last teddy game 🧸</button>
+    </div>
+  </section>
+
+  <!-- STEP 8: TWO-TEDDY RUN & HUG GAME -->
+  <section class="step" id="s7">
+    <div class="glass-card">
+      <p class="eyebrow">FINAL LITTLE GAME</p>
+      <h2>Run into my <span class="pink">arms</span> 🧸</h2>
+      <p class="body-copy" id="hugPrompt">Tap fast to help both teddies run toward each other for a real warm hug!</p>
+      <span class="distance-pill" id="distancePill">Distance: 100 steps apart</span>
+
+      <div class="hug-canvas-wrap" id="hugStage" role="button" tabindex="0" aria-label="Tap to make both teddies run and hug">
+        <canvas id="hugCanvas"></canvas>
+      </div>
+
+      <p class="hug-win-msg" id="hugWinMsg">
+        Finally in your arms… Happy 20th Birthday, Pattu! ❤️
+      </p>
+
+      <div class="btn-row">
+        <button class="primary-btn" id="runHugBtn" type="button">Run to hug! 🧸💨</button>
+        <button class="ghost-btn" id="hugAgainBtn" type="button" style="display:none;">Hug again 🧸</button>
+        <button class="ghost-btn" id="replayBtn" type="button" style="display:none;">Replay all ↺</button>
+      </div>
+    </div>
+  </section>
+
+  <audio id="bgSong" src="music.mp3.mpeg" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
